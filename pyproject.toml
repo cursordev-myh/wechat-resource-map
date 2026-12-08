@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wechat-resource-map"
+version = "0.1.0"
+description = "微信本地资源地图生成工具：解密、提取、分析本地微信数据，产出离线交互式 HTML 报告"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "wechat-resource-map contributors" }]
+keywords = ["wechat", "sqlcipher", "resource-map", "offline-report"]
+dependencies = [
+    "cryptography>=42.0.0",
+    "PyYAML>=6.0.1",
+]
+
+[project.optional-dependencies]
+excel = ["openpyxl>=3.1.0"]
+
+[project.scripts]
+wechat-resource-map = "wechat_resource_map.cli:main_entry"
+
+[tool.setuptools.packages.find]
+include = ["wechat_resource_map*"]

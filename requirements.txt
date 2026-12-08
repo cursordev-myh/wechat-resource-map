@@ -1,0 +1,11 @@
+# wechat-resource-map 运行时依赖（固定主版本，向后兼容）
+
+# 唯一加密依赖：SQLCipher 微信 4.0 的 AES-256-CBC 解密。
+# PBKDF2-HMAC-SHA512 / HMAC-SHA512 走标准库 hashlib/hmac，无需 pycryptodome。
+cryptography>=42.0.0
+
+# config.yaml 解析
+PyYAML>=6.0.1
+
+# 可选依赖：Excel 导出（仅当 export.excel=true 时惰性 import）
+openpyxl>=3.1.0
